@@ -16,9 +16,16 @@
 
 启动器通过 Windows 筛选平台限制本次启动项管理进程直接进行 IPv4 和 IPv6 通信，并限制子进程。无法建立限制时会停止启动。原版网络代码仍保留，限制不覆盖其他系统服务代发的请求。未安装火绒驱动或常驻服务，部分操作可能受限。
 
-一次只运行一个火绒工具。检测到已有火绒配置时会停止启动，请勿删除原有配置。程序会临时展开到 Program Files 下的独立目录，正常退出时清理临时程序、注册表路径和网络限制。设置及记录可能保存在 %ProgramData%\LocalUtilityData\Autoruns 下，请勿分享这个目录。
 
-## 核对 v1.0.0
+## 多开与升级
+
+不同工具现在可以同时打开，同一工具仍限一个窗口。请先退出旧版，把需要同时使用的工具更新至 v1.1.0。文件粉碎 v1.0.0 可继续使用。
+
+已在本机验证七个窗口同时响应、启动项管理关闭后重开，以及全部正常退出后的清理。请正常关闭窗口，最后退出的工具会清理共享临时目录和注册表路径。检测到不兼容的火绒配置时会停止启动，请保留原配置。
+
+设置和记录可能保存在 %ProgramData%\LocalUtilityData\Shared-v11，旧版设置不会自动迁移。
+
+## 核对 v1.1.0
 
 在下载目录打开 PowerShell，运行以下命令。
 
@@ -26,7 +33,7 @@
 
 预期 SHA-256 为
 
-    D6F7BDF9A10F44749D81315E79D2F27344A0F940DD3DF949DD93D19C793319B6
+    FC2FA30D05C8A9ED2EB0CB4F3CBBD853F72889CA3D18A2A2FAB38B47ECFD085D
 
 [发布记录](https://github.com/LeonIdris/Autoruns-Offline/releases) · [反馈问题](https://github.com/LeonIdris/Autoruns-Offline/issues)
 
